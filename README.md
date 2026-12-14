@@ -1,12 +1,15 @@
 # VR Live Workspace
 
-面向 VR 主播的 OBS 中控台。戴上 SteamVR 头显后，可以用 Desktop+ 的手柄面板操作中控台，并在左掌浮窗查看 B 站、抖音和小红书的弹幕。观众弹幕栏、主播窗口和 VR 浮窗共用 Windows 上的本机服务。Windows 也可以通过 SRT 把合成节目送到 Mac 推流。
+面向普通直播和 VR 直播的 Windows OBS Studio 中控台。普通桌面直播可以用浏览器控制 OBS、使用虚拟摄像头或 RTMP 直推，并把 B 站、抖音和小红书的弹幕放进横竖屏皮肤。VR 主播可以用 SteamVR 和 Desktop+ 的手柄面板操作同一个中控台，在头显的左掌浮窗里查看弹幕。双机直播可以通过 SRT 把 Windows 合成的节目送到 Mac OBS。
+
+VR Live Workspace is a Windows OBS Studio dashboard for desktop and VR live streaming. It supports OBS Virtual Camera, direct RTMP streaming, SRT handoff to Mac OBS, customizable overlays, and aggregated chat from Bilibili, Douyin, and Xiaohongshu (RedNote). SteamVR and Desktop+ add controller access and an in-headset chat overlay.
 
 | 想做的事 | 从这里开始 |
 | --- | --- |
 | 从零装 OBS、配置虚拟摄像头、直推或局域网接力 | [OBS 与第三方工具接入](docs/INTEGRATION.md) |
 | 创建横竖屏皮肤，修改排版、文案和弹幕位置 | [皮肤制作指南](docs/SKINS.md) |
 | 理解数据和控制流程，给项目提交修改 | [实现与接口](docs/ARCHITECTURE.md) · [参与贡献](CONTRIBUTING.md) |
+| 给 AI 或自动化工具快速查阅 | [项目索引 llms.txt](llms.txt) |
 
 ## 用现有 Windows 工作台安装
 

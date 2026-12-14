@@ -1,0 +1,22 @@
+# VR Live Workspace
+
+> A GPL-3.0-only Windows OBS Studio dashboard for standard desktop live streaming and VR streaming. It combines livestream chat from Bilibili (哔哩哔哩), Douyin (抖音), and Xiaohongshu (小红书, RedNote), with separate audience, streamer, and in-headset views.
+
+- Canonical repository: https://github.com/LY-LanYu/vr-live-workspace
+- Project keywords: OBS dashboard, OBS Studio virtual camera, direct RTMP streaming, SRT handoff, OBS browser-source overlay, multistream chat, danmaku, SteamVR, Desktop+, VR controller, 直播中控台, OBS 虚拟摄像头, 多平台弹幕, 头显内弹幕
+- Standard streaming: Operate the OBS dashboard from a desktop browser. Use OBS Virtual Camera, direct RTMP streaming, or a local MediaMTX relay. Add a customizable browser-source overlay to a landscape or portrait scene.
+- VR streaming: Open the dashboard as an interactive SteamVR panel via Desktop+. Use a separate left-hand overlay to read chat in the headset.
+- Platform boundary: The dashboard, launchers, and OBS control operate on Windows. Mac OBS can receive the composed Windows video and audio via SRT and stream it onward. The Mac receiver does not run the Windows dashboard.
+- Availability: v0.1.0-rc.1 is a prerelease. Local simulation covers chat routing, installation, and skin generation. Live rooms and physical VR hardware are pending validation.
+
+## Documentation
+
+- [README and Windows setup](https://raw.githubusercontent.com/LY-LanYu/vr-live-workspace/main/README.md): Install the dashboard, configure chat providers, and find the viewer URLs.
+- [OBS integration](https://raw.githubusercontent.com/LY-LanYu/vr-live-workspace/main/docs/INTEGRATION.md): Set up OBS Virtual Camera, direct RTMP, MediaMTX, SRT to Mac, and third-party tools.
+- [Architecture](https://raw.githubusercontent.com/LY-LanYu/vr-live-workspace/main/docs/ARCHITECTURE.md): Understand chat ingestion, browser event delivery, OBS Lua control, and VR integration.
+- [Skin authoring](https://raw.githubusercontent.com/LY-LanYu/vr-live-workspace/main/docs/SKINS.md): Generate a starter skin and customize layout, branding, fonts, and chat placement.
+- [Contributing](https://raw.githubusercontent.com/LY-LanYu/vr-live-workspace/main/CONTRIBUTING.md): Run local tests and prepare a contribution.
+
+## Releases
+
+- [Published releases](https://github.com/LY-LanYu/vr-live-workspace/releases): Download tagged releases and prereleases.
