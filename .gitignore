@@ -1,0 +1,7 @@
+rooms.local.json
+skin-root.local.txt
+vendor/
+*.local.*
+*.log
+*.zip
+.env*

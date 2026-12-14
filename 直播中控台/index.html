@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>直播中控台</title>
+  <link rel="stylesheet" href="/style.css?v=4">
+  <script type="module" src="/app.js?v=6"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="#live"><span class="brand-mark" aria-hidden="true"></span>直播中控台</a>
+      <nav class="navigation" aria-label="工作台导航">
+        <a href="#live" data-view="live" aria-current="page">现场</a>
+        <a href="#relay" data-view="relay">推流</a>
+        <a href="#skin" data-view="skin">皮肤</a>
+        <a href="#tools" data-view="tools">工具</a>
+      </nav>
+      <div class="top-actions">
+        <span class="status" id="obs-status">检查 OBS</span>
+        <button class="end-stream" id="open-end-stream" type="button">下播</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="view" id="live" data-page="live" aria-labelledby="live-title">
+      <header class="session">
+        <div class="session-copy">
+          <div class="session-label"><span id="format-status" class="status">画幅未就绪</span></div>
+          <h1 id="live-title">直播现场</h1>
+          <p id="current-scene">正在读取 OBS 场景</p>
+        </div>
+        <div class="session-controls">
+          <span class="status" id="chat-status">检查弹幕接收</span>
+          <button class="primary" data-launch="all">启动工作台</button>
+        </div>
+      </header>
+
+      <div class="live-grid">
+        <section class="panel scenes" aria-labelledby="scenes-heading">
+          <div class="panel-head">
+            <h2 id="scenes-heading">画幅与场景</h2>
+            <div class="segments" aria-label="输出画幅">
+              <button type="button" data-format="landscape" disabled>横屏 <small>16:9</small></button>
+              <button type="button" data-format="portrait" disabled>竖屏 <small>9:16</small></button>
+            </div>
+          </div>
+          <div class="host-grid">
+            <article class="host lanyu">
+              <h3>澜羽 <small>LANYUVU</small></h3>
+              <div class="scene-buttons">
+                <button data-scene="lanyu-standby" disabled>待机</button>
+                <button data-scene="lanyu-chat" disabled>纯聊天</button>
+                <button data-scene="lanyu-game" disabled>游戏＋模型</button>
+              </div>
+            </article>
+            <article class="host yuleng">
+              <h3>羽棱 <small>YULENG</small></h3>
+              <div class="scene-buttons">
+                <button data-scene="yuleng-standby" disabled>待机</button>
+                <button data-scene="yuleng-chat" disabled>纯聊天</button>
+                <button data-scene="yuleng-game" disabled>游戏＋模型</button>
+              </div>
+            </article>
+          </div>
+          <div class="panel-foot">
+            <span class="status" id="spout-status">检查 Spout</span>
+            <button type="button" data-launch="hostchat">主播弹幕 ↗</button>
+          </div>
+        </section>
+
+        <section class="panel mixer" aria-labelledby="audio-heading">
+          <div class="panel-head"><h2 id="audio-heading">音频混音</h2></div>
+          <p id="audio-empty" class="muted">正在读取音源</p>
+          <div id="audio-list"></div>
+          <details id="other-audio" hidden>
+            <summary id="other-audio-label">其他音源</summary>
+            <div id="other-audio-list"></div>
+          </details>
+        </section>
+      </div>
+
+      <section class="panel resource-panel" aria-labelledby="resource-heading">
+        <div class="panel-head">
+          <h2 id="resource-heading">系统资源</h2>
+          <a class="action-link" href="#relay" id="relay-shortcut">查看推流状态 →</a>
+        </div>
+        <div id="resource-readings" class="resource-readings"></div>
+      </section>
+    </section>
+
+    <section class="view" id="relay" data-page="relay" aria-labelledby="relay-heading" hidden>
+      <header class="view-heading"><h1 id="relay-heading">推流</h1><p>三平台同播时，先在「现场」选择竖屏。</p></header>
+      <div class="view-grid">
+        <section class="panel" aria-labelledby="routing-heading">
+          <div class="panel-head">
+            <div><h2 id="routing-heading">平台连接</h2><p id="relay-targets">等待读取输出状态</p></div>
+            <span class="status" id="relay-status">检查 MediaMTX</span>
+          </div>
+          <ul id="relay-outputs" class="output-list"></ul>
+          <div class="panel-foot relay-actions">
+            <button id="start-relay" type="button" disabled>启动 MediaMTX</button>
+            <button type="button" id="clear-relay" disabled>清除本场资料</button>
+            <button class="primary" type="button" id="enable-relay" disabled>启用正式转发</button>
+          </div>
+          <div class="panel-foot">
+            <h3>抖音直播伴侣</h3>
+            <p id="douyin-camera-status" class="muted">等待 OBS 连接</p>
+            <div class="form-actions">
+              <button type="button" id="douyin-camera" disabled>启动竖屏虚拟摄像头</button>
+              <button type="button" data-launch="douyin">打开直播伴侣 ↗</button>
+            </div>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="relay-form-heading">
+          <div class="panel-head"><div><h2 id="relay-form-heading">本场推流资料</h2><p>推流码只在本场运行期间使用。</p></div></div>
+          <form id="relay-form" autocomplete="off">
+            <fieldset>
+              <legend>B 站直播姬</legend>
+              <label>服务器 <input id="relay-b-server" type="text" required spellcheck="false"></label>
+              <label>推流码 <input id="relay-b-key" type="password" autocomplete="off" required></label>
+            </fieldset>
+            <fieldset>
+              <legend>小红书</legend>
+              <label>服务器 <input id="relay-x-server" type="text" required spellcheck="false"></label>
+              <label>推流码 <input id="relay-x-key" type="password" autocomplete="off" required></label>
+            </fieldset>
+            <button class="primary" type="submit" id="prepare-relay" disabled>准备本场资料</button>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <section class="view" id="skin" data-page="skin" aria-labelledby="skin-heading" hidden>
+      <header class="view-heading"><h1 id="skin-heading">直播皮肤</h1><p>同一主播的横竖屏共用标题和公告。</p></header>
+      <section class="panel editor-panel">
+        <div class="panel-head">
+          <label class="host-select">主播
+            <select id="skin-host">
+              <option value="lanyu">澜羽 LANYUVU</option>
+              <option value="yuleng">羽棱 YULENG</option>
+            </select>
+          </label>
+          <button data-action="editor">完整编辑器 ↗</button>
+        </div>
+        <form id="standby-form">
+          <label>待机滚动提示 <input id="standby-headline" type="text" maxlength="48" placeholder="直播准备中 - 接下来是：VRChat 闲聊" aria-describedby="standby-headline-help"></label>
+          <p id="standby-headline-help" class="muted">保存时生成横竖屏待机影片。生成完成后才切换画面，留空恢复主播名。</p>
+          <div class="form-actions"><button class="primary" id="save-standby" type="submit" disabled>保存待机提示</button></div>
+        </form>
+        <form id="skin-form">
+          <label>直播标题<textarea id="topic" maxlength="1200" rows="3" placeholder="每行一项"></textarea></label>
+          <label>滚动公告<textarea id="notice" maxlength="1200" rows="3" placeholder="每行一项"></textarea></label>
+          <div class="form-actions">
+            <button class="primary" type="submit" id="save-skin" disabled>保存文案</button>
+            <button type="button" data-action="refreshSkin" disabled>刷新 OBS 皮肤</button>
+          </div>
+        </form>
+        <p id="skin-note" class="muted" aria-live="polite"></p>
+      </section>
+    </section>
+
+    <section class="view" id="tools" data-page="tools" aria-labelledby="tools-heading" hidden>
+      <header class="view-heading"><h1 id="tools-heading">工具</h1></header>
+      <div class="view-grid">
+        <section class="panel" aria-labelledby="apps-heading">
+          <div class="panel-head"><h2 id="apps-heading">直播软件</h2></div>
+          <div class="tool-buttons">
+            <button data-launch="obs">OBS <span>打开 ↗</span></button>
+            <button type="button" data-chat="startChat">开始接收弹幕</button>
+            <button type="button" data-chat="stopChat">停止接收弹幕</button>
+            <button data-launch="bilibili">B 站直播姬 <span>打开 ↗</span></button>
+            <button data-launch="xiaohongshu">小红书直播助手 <span>打开 ↗</span></button>
+            <button data-launch="douyin">抖音直播伴侣 <span>打开 ↗</span></button>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="vr-heading">
+          <div class="panel-head"><h2 id="vr-heading">VR 工具</h2></div>
+          <div class="tool-buttons">
+            <button data-launch="hostchat">主播私有弹幕 <span>打开 ↗</span></button>
+            <button data-launch="desktopplus">Desktop+ <span>启动 ↗</span></button>
+          </div>
+          <p class="tool-note muted">在 SteamVR 底栏打开 Desktop+ 操作中控台。私有弹幕显示在左腕。</p>
+        </section>
+      </div>
+    </section>
+    <p id="feedback" class="feedback" role="status"></p>
+  </main>
+
+  <dialog id="end-stream-dialog" aria-labelledby="end-stream-title">
+    <h2 id="end-stream-title">结束 OBS 输出</h2>
+    <p>MediaMTX 将停止收流，本场推流资料会清除。公开直播仍需到平台后台确认已结束。</p>
+    <p id="end-stream-status" class="muted" role="status"></p>
+    <div class="dialog-actions">
+      <button id="cancel-end-stream" type="button" autofocus>返回</button>
+      <button class="end-stream" id="confirm-end-stream" type="button" disabled>结束输出</button>
+    </div>
+  </dialog>
+
+  <dialog id="enable-relay-dialog" aria-labelledby="enable-relay-title">
+    <form method="dialog">
+      <h2 id="enable-relay-title">启用正式转发</h2>
+      <p>启用后，启动 OBS 推流就会向平台发送画面，B 站直播姬可能自动开播。</p>
+      <div class="dialog-actions">
+        <button value="cancel" autofocus>返回</button>
+        <button class="primary" value="enable">确认启用</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

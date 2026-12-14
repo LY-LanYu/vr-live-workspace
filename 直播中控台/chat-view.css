@@ -1,0 +1,14 @@
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { background: transparent; color: #241f37; font: clamp(15px, 5.4vw, 28px)/1.25 "Microsoft YaHei UI", sans-serif; }
+#messages { box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; height: 100%; margin: 0; padding: 5px 8px; overflow: hidden; list-style: none; }
+li { flex: none; background: #fff9f0e6; border-inline-start: 3px solid #b85b75; padding: 2px 7px; overflow-wrap: anywhere; }
+b { color: #503649; margin-inline-end: .35em; }
+body.host { background: #202127; color: #f3f2f7; font-size: 15px; }
+.host #messages { justify-content: safe flex-end; }
+.host li { background: #30313a; border-color: #8077af; }
+.host b { color: #e9d7f7; }
+.platform { display: inline-block; margin-inline-end: .45em; padding-inline: .35em; border-radius: 3px; background: #535168; color: white; white-space: nowrap; }
+body.vr { background: transparent; font-size: 24px; line-height: 1.2; }
+.vr #messages { align-items: start; }
+.vr li { background: #24222de6; border: 1px solid #ded3e238; border-radius: 12px; padding: 3px 9px; }
+.vr .platform { color: #201c17; background: #c9c0a0; font-size: 16px; }

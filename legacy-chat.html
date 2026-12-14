@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>直播弹幕</title>
+<script>
+const legacyPath = { '#vr': 'vr', '#host': 'host' }[location.hash] || 'audience';
+location.replace('http://127.0.0.1:7332/chat/' + legacyPath);
+</script>
+</head>
+<body></body>
+</html>

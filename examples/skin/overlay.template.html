@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>直播皮肤示例</title>
+  <link rel="stylesheet" href="../../../skin.css">
+</head>
+<body>
+  <main id="stage" data-format="__FORMAT__" data-scene="__MODE__">
+    <header class="title-panel">
+      <p id="host-name"></p>
+      <h1 id="topic"></h1>
+      <p id="notice"></p>
+    </header>
+    <section class="standby-panel" aria-label="直播待机">
+      <p class="giant-brand" id="standby"></p>
+    </section>
+    <iframe class="audience-chat" title="观众弹幕"></iframe>
+  </main>
+  <script id="embedded-config" type="application/json">__CONFIG__</script>
+  <script src="../../../skin.js"></script>
+</body>
+</html>

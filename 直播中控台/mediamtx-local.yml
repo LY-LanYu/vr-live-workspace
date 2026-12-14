@@ -1,0 +1,24 @@
+# The OBS input and API are reachable only from this computer.
+logDestinations: []
+api: true
+apiAddress: 127.0.0.1:19436
+rtmp: true
+rtmpAddress: 127.0.0.1:19435
+rtsp: false
+hls: false
+webrtc: false
+srt: false
+moq: false
+authInternalUsers:
+  - user: any
+    ips: [127.0.0.1]
+    permissions:
+      - action: api
+      - action: publish
+        path: live/shared
+      - action: read
+        path: live/shared
+paths:
+  live/shared:
+    record: false
+    forward: []
