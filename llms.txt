@@ -4,6 +4,8 @@
 
 - Canonical repository: https://github.com/LY-LanYu/vr-live-workspace
 - Project keywords: OBS dashboard, OBS Studio virtual camera, direct RTMP streaming, SRT handoff, OBS browser-source overlay, multistream chat, danmaku, SteamVR, Desktop+, VR controller, 直播中控台, OBS 虚拟摄像头, 多平台弹幕, 头显内弹幕
+- Minimum stack: Windows, OBS Studio, Node.js with npm, VR Live Workspace, and catbus for live chat. The README provides a fresh-install path and an optional example-skin generator. A previous or private skin pack is unnecessary.
+- Optional integrations: SteamVR and Desktop+ for headset control and chat; the OBS Spout2 plugin for local transparent model capture; MediaMTX and FFmpeg for local relay workflows; Mac OBS for SRT reception and platform output.
 - Standard streaming: Operate the OBS dashboard from a desktop browser. Use OBS Virtual Camera, direct RTMP streaming, or a local MediaMTX relay. Add a customizable browser-source overlay to a landscape or portrait scene.
 - VR streaming: Open the dashboard as an interactive SteamVR panel via Desktop+. Use a separate left-hand overlay to read chat in the headset.
 - Platform boundary: The dashboard, launchers, and OBS control operate on Windows. Mac OBS can receive the composed Windows video and audio via SRT and stream it onward. The Mac receiver does not run the Windows dashboard.

@@ -11,16 +11,19 @@ VR Live Workspace is a Windows OBS Studio dashboard for desktop and VR live stre
 | 理解数据和控制流程，给项目提交修改 | [实现与接口](docs/ARCHITECTURE.md) · [参与贡献](CONTRIBUTING.md) |
 | 给 AI 或自动化工具快速查阅 | [项目索引 llms.txt](llms.txt) |
 
-## 用现有 Windows 工作台安装
+## 从零开始
 
-从现有纯 Windows 备用包恢复 OBS、皮肤、MediaMTX 和 FFmpeg 后，在本目录运行 `Install-OpenWorkspace.ps1`。已安装的 Windows 工作台可以直接套用。只有一个可识别的皮肤时会自动找到它，多套皮肤时可用 `-SkinRoot` 指定。安装器保留旧启动器，并为原观众弹幕文件留一份 `.before-open-workspace` 副本。
+普通直播的基础组合是 **Windows + OBS Studio + Node.js（含 npm）+ 本项目**。下面的安装脚本会装入中控，并安装默认的弹幕接收器 catbus。使用 [OBS 官方安装版](https://obsproject.com/download) 时，可以直接启动 OBS。本项目需要 Node.js 22.22.2 或更新的 22.x、24.15.0 或更新的 24.x，或 26 及以上版本。[Node.js 下载](https://nodejs.org/download/release/)
+
+在 Windows 上解压 [GitHub 发布包](https://github.com/LY-LanYu/vr-live-workspace/releases)，或者克隆仓库。需要带皮肤的示例时，在源码目录打开 PowerShell，生成一套横竖屏皮肤，再安装中控。
 
 ```powershell
-.\Install-OpenWorkspace.ps1
+node examples/skin/create-skin.mjs .\my-skin '主播 A' '主播 B'
+.\Install-OpenWorkspace.ps1 -SkinRoot .\my-skin
 .\Install-Catbus.ps1
 ```
 
-catbus 固定使用 npm 的 `catbus-cli@0.3.0`，需要符合该版本要求并自带 npm 的 Node.js。打开安装器给出的 `Start-OpenWorkspace.cmd` 以前，先退出仍占用 7332 端口的旧版中控进程。新版启动时只打开本机中控台。中控台上现有的 OBS、MediaMTX 和平台按钮按需使用。
+只想在已有 OBS 场景里加弹幕时，可以直接运行 `.\Install-OpenWorkspace.ps1`，随后运行 `.\Install-Catbus.ps1`。安装器可接入已有皮肤，或者在 OBS 里直接添加本页列出的观众弹幕地址。catbus 固定使用 npm 的 `catbus-cli@0.3.0`。打开安装器给出的 `Start-OpenWorkspace.cmd` 以前，先退出占用 7332 端口的旧版中控进程。
 
 编辑 `%LOCALAPPDATA%\VRChatPersonalStreaming\rooms.local.json`，在 `rooms` 填入各自平台的房间号，保留字符串引号。某个平台暂时不用时留空。在实际直播房间中测试。若 catbus 提示需要登录，按其文档在同一个 Windows 用户下完成该平台的登录。房间配置中只填房间号。[catbus](https://github.com/cv-cat/catbus) · [catbus 能力表](https://github.com/cv-cat/catbus/blob/master/docs/capabilities.md)
 
@@ -31,6 +34,20 @@ node "$env:LOCALAPPDATA\VRChatPersonalStreaming\vendor\node_modules\catbus-cli\d
 ```
 
 中控台「工具」里的「开始接收弹幕」启动监听，「停止接收弹幕」停止监听并清空画面。状态计数表示实际收到过弹幕的房间数。观众页显示昵称和正文，主播和 VR 页面额外显示平台。
+
+在 OBS 添加观众弹幕浏览器源，或按 [皮肤制作指南](docs/SKINS.md) 加载刚生成的本地皮肤。需要用中控操作 OBS 场景、音量和虚拟摄像头时，再按 [OBS 接入步骤](docs/INTEGRATION.md#从空白-obs-搭起来) 装载 `obs-bridge.lua`。
+
+## 按直播方式装配
+
+| 需求 | 要配合的组件 |
+| --- | --- |
+| 普通单机直播 | OBS + 本项目 + Node.js + catbus。平台提供推流地址时用 OBS 直推；若使用直播客户端，可选 OBS Virtual Camera，并在客户端单独设置音频输入。 |
+| VR 手柄控制和头显弹幕 | 在单机组合之上加 SteamVR 和 Desktop+。将中控网页放进手柄可操作的面板，将主播弹幕放进左掌浮窗。 |
+| 把 Warudo 等程序的透明画面送进 OBS | 发送端开启 Spout，Windows OBS 安装 Spout2 插件并添加 Spout2 采集源。 |
+| 本机转发或多平台视频输出 | 按平台入口选用 MediaMTX、本机 FFmpeg 转发与直播客户端。各平台的直播权限和密钥由各自后台提供。 |
+| Windows 合成、Mac 推流 | Windows OBS 发送 SRT，Mac OBS 用媒体源接收节目后负责输出。 |
+
+具体安装位置、音频接线和推流步骤见 [第三方项目与 OBS 接入指南](docs/INTEGRATION.md)。
 
 | 使用位置 | 本机地址 |
 | --- | --- |
